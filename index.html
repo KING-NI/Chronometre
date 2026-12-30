@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"     content="width=device-width, initial-scale=1.0">
+        <title>Chronomètre</title>
+
+        <style>
+
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: arial, sans-serif;
+            }
+
+            body{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                background-color: #21B66F;
+            }
+
+            .chrono{
+                background-color: #fff;
+                padding: 10px;
+                border-radius: 6px;
+                width: 500px;
+                text-align: center;
+            }
+
+            .temps{
+                margin: auto;
+                width: 100%;
+                border: 1px solid #999;
+                border-radius: 6px;
+                padding: 5px 0;
+                text-align: center;
+                font-size: 36px;
+                font-weight: 500;
+                margin-bottom: 12px;
+            }
+
+            .temps span{
+                font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                padding: 5px;
+            }
+
+            .controls{
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            button{
+                background-color: #1d9c5e;
+                color: #fff;
+                font-size: 16px;
+                padding: 10px 20px;
+                border-radius: 6px;
+                width: 31%;
+                border: 0;
+                letter-spacing: 1px;
+                cursor: pointer;
+                transition: 0.5s;
+                font-weight: 200;
+            }
+
+            button:hover{
+                transform: scale(0.9);
+            }
+        </style>
+    </head>
+    <body>
+        
+        <div class="chrono">
+
+            <div class="temps">
+
+                <span>00 H</span>:
+                
+                <span>00 M</span>:
+                
+                <span>00 S</span>:
+                
+                <span>00 MS</span>
+            </div>
+
+            <div class="controls">
+
+                <button id="start" onclick="start()">Start</button>
+                
+                <button id="stop" onclick="stop()">Stop</button>
+                
+                <button id="reset" onclick="reset()">Reset</button>
+            </div>
+        </div>
+
+        <script>
+
+            // Les variables
+
+            var sp, btn_start, btn_stop, btn_reset, t, ms, s, m, h;
+
+            // Fonction pour initialiser les variables au chargement de la page
+
+            window.onload = function(){
+
+                sp = document.getElementsByTagName('span');
+
+                btn_start = document.getElementById('start');
+
+                btn_stop = document.getElementById('stop');
+
+                t;
+
+                ms = 0, s = 0, mn = 0, h = 0;
+            }
+
+            // Mettre en place le compteur
+
+            function update_chrono(){
+
+                ms+= 1;
+
+                if(ms == 10){
+
+                    ms = 1;
+
+                    s+= 1
+                }
+
+                if(s == 60){
+
+                    s = 0;
+
+                    mn+= 1
+                }
+
+                if(mn == 60){
+
+                    mn = 0;
+
+                    h+= 1;
+                }
+
+                // Insertion des valeurs dans les spans. Les spans sont sous forme de tableaux.
+                sp[0].innerHTML = h + "H";
+                sp[1].innerHTML = mn + "M";
+                sp[2].innerHTML = s + "S";
+                sp[3].innerHTML = ms + "MS";
+            }
+
+            // Mettre en place la fonction du bouton start
+
+            function start(){
+
+                // Execution de la fonction update_chrono() toute les 100 ms
+
+                t = setInterval(update_chrono, 100);
+
+                btn_start.disabled = true
+            }
+
+            // Fonction du bouton stop
+
+            function stop(){
+
+                // Suppression de l'interval t que nou avions créé dan la fonction start
+
+                clearInterval(t);
+
+                btn_start.disabled = false
+            }
+
+            // Fonction du bouton reset
+
+            function reset(){
+
+                clearInterval(t);
+
+                btn_start.disabled = false;
+
+                ms = 0, s = 0, mn = 0, h = 0;
+
+                // Insertion des nouvelles valeurs dans les spans
+
+                sp[0].innerHTML = h + "H";
+                sp[1].innerHTML = mn + "M";
+                sp[2].innerHTML = s + "S";
+                sp[3].innerHTML = ms + "MS";
+            }
+        </script>
+    </body>
+</html>
